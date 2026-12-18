@@ -137,6 +137,12 @@ python ingest.py
 
 ## Troubleshooting
 
+- **`Your sign-in is not valid for this app. Run eniloop login again.`** — This message
+  comes from the Eniloo CLI/auth layer, not from this app. The scripts here only talk to a
+  local Ollama instance and ChromaDB; they never sign in, hold credentials, or read
+  tokens. Re-authenticate the tooling with `eniloo login`, then re-run the command. If it
+  keeps happening, capture the exact command, environment, and stack trace for Eniloo
+  support instead of patching this app.
 - **`No PDF files found.`** — Make sure your files are in `data/` and end in `.pdf`.
 - **Ollama connection errors** — Confirm Ollama is running and the required models have been pulled.
 - **Collection not found** — Run `python ingest.py` before starting the chat.
